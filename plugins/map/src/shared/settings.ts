@@ -47,8 +47,8 @@ const preferencesSchema: SettingsSchema<IMapPreferences> = {
         properties: {
             background: {
                 type: 'number',
-                default: 6,
-                maximum: 12,
+                default: 13,
+                maximum: 13,
                 minimum: 1,
             },
         },
@@ -111,6 +111,9 @@ const preferencesSchema: SettingsSchema<IMapPreferences> = {
 			[ FrameCarType.LIMA280             ]: { type: 'string', default: '#800080' },
             [ FrameCarType.LIMA280_TENDER      ]: { type: 'string', default: '#000000' },
             [ FrameCarType.FERRIES_242_T       ]: { type: 'string', default: '#800080' },
+            [ FrameCarType.CLASS125            ]: { type: 'string', default: '#800080' },
+            [ FrameCarType.CLASS125_TENDER     ]: { type: 'string', default: '#000000' },
+            [ FrameCarType.UINTAH_062ST        ]: { type: 'string', default: '#800080' },
 			
 			[ FrameCarType.COACH_DSPRR_2       ]: { type: 'string', default: '#ADD8E6' },
 			
@@ -300,6 +303,35 @@ const preferencesSchema: SettingsSchema<IMapPreferences> = {
                     unloaded: { type: 'string', default: '#5b92cd' },
                     partiallyloaded: { type: 'string', default: '#5b92cd' },
 					fullyloaded: { type: 'string', default: '#5b92cd' },
+                },
+                default: {}
+            },
+			[ FrameCarType.DRGW_GONDOLA_33FT ]: {
+                type: 'object',
+                properties: {
+                    unloaded: { type: 'string', default: '#8b5a2b' },
+                    partiallyloaded: { type: 'string', default: '#8b5a2b' },
+					fullyloaded: { type: 'string', default: '#8b5a2b' },
+                },
+                default: {}
+            },
+            [ FrameCarType.BELLSGAP ]: { type: 'string', default: '#800080' },
+            [ FrameCarType.BELLSGAP_TENDER ]: { type: 'string', default: '#000000' },
+            [ FrameCarType.CLASS47 ]: { type: 'string', default: '#800080' },
+            [ FrameCarType.CLASS47_TENDER ]: { type: 'string', default: '#000000' },
+            [ FrameCarType.FEMV480 ]: { type: 'string', default: '#800080' },
+            [ FrameCarType.FEMV480_TENDER ]: { type: 'string', default: '#000000' },
+            [ FrameCarType.RGS_ROTARY ]: { type: 'string', default: '#800080' },
+            [ FrameCarType.RGS_ROTARY_TENDER ]: { type: 'string', default: '#000000' },
+            [ FrameCarType.UINTAH_2662T ]: { type: 'string', default: '#800080' },
+            [ FrameCarType.DRG_CLASS2_CABOOSE ]: { type: 'string', default: '#a52a2a' },
+            [ FrameCarType.DSPP_BAGGAGE ]: { type: 'string', default: '#ADD8E6' },
+			[ FrameCarType.SIDEDUMPCAR ]: {
+                type: 'object',
+                properties: {
+                    unloaded: { type: 'string', default: '#6b8e23' },
+                    partiallyloaded: { type: 'string', default: '#6b8e23' },
+					fullyloaded: { type: 'string', default: '#6b8e23' },
                 },
                 default: {}
             },

@@ -6,7 +6,7 @@ import { useFollowing, useLocate, useMapSettings, useMapStyle, usePlayerName } f
 import { MapMode } from './types';
 import { Map } from './map';
 import { useWorld } from '@rrox-plugins/world/renderer';
-import { MapConfig } from './config';
+import { MapConfig, getMapConfig } from './config';
 import { useSettings } from '@rrox/api';
 import { MapPreferences } from '../../shared';
 
@@ -35,15 +35,17 @@ export function MapPage() {
                 preferences,
                 mode,
                 config: {
-                    game: MapConfig.game,
-                    map: MapConfig.map,
+                    game: getMapConfig( data?.mapName ).game,
+                    map: getMapConfig( data?.mapName ).map,
                 },
                 currentPlayerName,
+                mapName: data?.mapName,
                 utils: MapConfig.utils
             }}
         >
             <div className={[ 'map', `map-${mode}`, `corner-${preferences.minimap.corner}` ].join( ' ' )}>
                 {data ? <Map
+                    key={data.mapName}
                     data={data}
                     setMap={setMap}
                 /> : null}

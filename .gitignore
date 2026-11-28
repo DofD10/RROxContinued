@@ -4,3 +4,6 @@
 node_modules
 .parcel-cache
 yarn-error.log
+# Map pictures taken from the game: must not be published
+plugins/map/src/renderer/images/maps/*.jpg
+

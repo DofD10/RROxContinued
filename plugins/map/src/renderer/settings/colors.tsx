@@ -47,6 +47,17 @@ import Ferries242 from '../images/cars/FC242.png';
 import VentilatedBoxcar from '../images/cars/CCventbox.png';
 import Watercar from '../images/cars/CPRwatertank.png';
 import OahuWaterCar from '../images/cars/oahu_watertank.png';
+import Class125 from '../images/carsIcon/class125.png';
+import Uintah062ST from '../images/carsIcon/uintah_062st.png';
+import Bellsgap from '../images/carsIcon/bellsgap.png';
+import Class47 from '../images/carsIcon/class47.png';
+import Femv480 from '../images/carsIcon/femv480.png';
+import RgsRotary from '../images/carsIcon/rgs_rotary.png';
+import Uintah2662t from '../images/carsIcon/uintah_2662t.png';
+import DrgClass2Caboose from '../images/carsIcon/drg_class2_caboose.png';
+import DsppBaggage from '../images/carsIcon/dspp_baggage.png';
+import Sidedumpcar from '../images/carsIcon/sidedumpcar.png';
+import DrgwGondola33ft from '../images/carsIcon/drgw_gondola_33ft.png';
 
 
 import { MapPreferences } from "../../shared";
@@ -102,7 +113,7 @@ export function ColorSettings() {
                     </thead>
                     <tbody>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Handcar} /></td>
+                            <td><img src={Handcar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.HANDCAR ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
@@ -113,7 +124,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Porter} /></td>
+                            <td><img src={Porter} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PORTER ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
@@ -124,7 +135,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Porter2} /></td>
+                            <td><img src={Porter2} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PORTER2 ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
@@ -135,7 +146,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={MasonBogie} /></td>
+                            <td><img src={MasonBogie} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.TENMILE ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
@@ -146,7 +157,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={BALDWIN622D} /></td>
+                            <td><img src={BALDWIN622D} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.BALDWIN622D ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
@@ -157,7 +168,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Montezuma} /></td>
+                            <td><img src={Montezuma} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.MONTEZUMA ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.MONTEZUMA_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -168,7 +179,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Eureka} /></td>
+                            <td><img src={Eureka} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.EUREKA ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.EUREKA_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -179,7 +190,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Glenbrook} /></td>
+                            <td><img src={Glenbrook} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.GLENBROOK ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.GLENBROOK_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -190,7 +201,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Climax} /></td>
+                            <td><img src={Climax} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.CLIMAX ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
@@ -201,7 +212,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Heisler} /></td>
+                            <td><img src={Heisler} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.HEISLER ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
@@ -212,7 +223,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={RubyBasin} /></td>
+                            <td><img src={RubyBasin} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.RUBYBASIN ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
@@ -223,7 +234,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Shay} /></td>
+                            <td><img src={Shay} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.SHAY ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
@@ -234,7 +245,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Mosca} /></td>
+                            <td><img src={Mosca} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.MOSCA ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.MOSCA_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -245,7 +256,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Cooke260} /></td>
+                            <td><img src={Cooke260} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.COOKE260 ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.COOKE260_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -256,7 +267,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Cooke260Coal} /></td>
+                            <td><img src={Cooke260Coal} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.COOKE260COAL ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.COOKE260COAL_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -267,7 +278,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Cooke280} /></td>
+                            <td><img src={Cooke280} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.COOKE280 ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.COOKE280_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -278,7 +289,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Class70} /></td>
+                            <td><img src={Class70} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.CLASS70 ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.CLASS70_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -289,7 +300,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Etwnc280} /></td>
+                            <td><img src={Etwnc280} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.TWEETSIE280 ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.TWEETSIE280_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -300,7 +311,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Lima280} /></td>
+                            <td><img src={Lima280} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.LIMA280 ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.LIMA280_TENDER ]}><input type='color' /></Form.Item></td>
                             <td><Button
@@ -311,12 +322,89 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Ferries242} /></td>
+                            <td><img src={Ferries242} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FERRIES_242_T ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td><Button
                                 type="text"
                                 onClick={() => store.reset( `colors.${FrameCarType.FERRIES_242_T}` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={Class125} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.CLASS125 ]}><input type='color' /></Form.Item></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.CLASS125_TENDER ]}><input type='color' /></Form.Item></td>
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.CLASS125}`, `colors.${FrameCarType.CLASS125_TENDER}` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={Uintah062ST} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.UINTAH_062ST ]}><input type='color' /></Form.Item></td>
+                            <td />
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.UINTAH_062ST}` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={Bellsgap} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.BELLSGAP ]}><input type='color' /></Form.Item></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.BELLSGAP_TENDER ]}><input type='color' /></Form.Item></td>
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.BELLSGAP}`, `colors.${FrameCarType.BELLSGAP_TENDER}` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={Class47} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.CLASS47 ]}><input type='color' /></Form.Item></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.CLASS47_TENDER ]}><input type='color' /></Form.Item></td>
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.CLASS47}`, `colors.${FrameCarType.CLASS47_TENDER}` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={Femv480} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.FEMV480 ]}><input type='color' /></Form.Item></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.FEMV480_TENDER ]}><input type='color' /></Form.Item></td>
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.FEMV480}`, `colors.${FrameCarType.FEMV480_TENDER}` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={RgsRotary} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.RGS_ROTARY ]}><input type='color' /></Form.Item></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.RGS_ROTARY_TENDER ]}><input type='color' /></Form.Item></td>
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.RGS_ROTARY}`, `colors.${FrameCarType.RGS_ROTARY_TENDER}` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={Uintah2662t} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.UINTAH_2662T ]}><input type='color' /></Form.Item></td>
+                            <td />
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.UINTAH_2662T}` )}
                                 title='Reset to default value'
                                 className='reset'
                             ><ReloadOutlined /></Button></td>
@@ -336,7 +424,7 @@ export function ColorSettings() {
                     </thead>
                     <tbody>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plantationcar_Flatcar} /></td>
+                            <td><img src={Plantationcar_Flatcar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -349,7 +437,7 @@ export function ColorSettings() {
                         </tr>
 
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plantationcar_Flatcar_Logs} /></td>
+                            <td><img src={Plantationcar_Flatcar_Logs} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR_LOGS, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR_LOGS, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR_LOGS, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -361,7 +449,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plantationcar_Flatcar_Stakes} /></td>
+                            <td><img src={Plantationcar_Flatcar_Stakes} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR_STAKES, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR_STAKES, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR_STAKES, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -373,7 +461,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plantationcar_Flatcar_Stakes_Bulkhead} /></td>
+                            <td><img src={Plantationcar_Flatcar_Stakes_Bulkhead} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR_STAKES_BULKHEAD, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR_STAKES_BULKHEAD, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_FLATCAR_STAKES_BULKHEAD, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -385,7 +473,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plantationcar_Hopper_Small} /></td>
+                            <td><img src={Plantationcar_Hopper_Small} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_HOPPER_SMALL, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_HOPPER_SMALL, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_HOPPER_SMALL, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -397,7 +485,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plantationcar_Hopper_Medium} /></td>
+                            <td><img src={Plantationcar_Hopper_Medium} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_HOPPER_MEDIUM, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_HOPPER_MEDIUM, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_HOPPER_MEDIUM, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -409,7 +497,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plantationcar_Hopper_Large} /></td>
+                            <td><img src={Plantationcar_Hopper_Large} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_HOPPER_LARGE, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_HOPPER_LARGE, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_HOPPER_LARGE, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -421,7 +509,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plantationcar_Tanker} /></td>
+                            <td><img src={Plantationcar_Tanker} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_TANKER, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_TANKER, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_TANKER, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -433,7 +521,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plantationcar_Boxcar} /></td>
+                            <td><img src={Plantationcar_Boxcar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_BOXCAR, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_BOXCAR, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLANTATIONCAR_BOXCAR, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -445,7 +533,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={SkeletonCar} /></td>
+                            <td><img src={SkeletonCar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.SKELETONCAR, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.SKELETONCAR, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.SKELETONCAR, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -457,7 +545,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={FlatcarLogs} /></td>
+                            <td><img src={FlatcarLogs} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FLATCAR_LOGS, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FLATCAR_LOGS, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FLATCAR_LOGS, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -469,7 +557,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={FlatcarCordwood} /></td>
+                            <td><img src={FlatcarCordwood} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FLATCAR_CORDWOOD, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FLATCAR_CORDWOOD, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FLATCAR_CORDWOOD, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -481,7 +569,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={FlatcarStakes} /></td>
+                            <td><img src={FlatcarStakes} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FLATCAR_STAKES, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FLATCAR_STAKES, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.FLATCAR_STAKES, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -493,7 +581,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Hopper} /></td>
+                            <td><img src={Hopper} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.HOPPER, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.HOPPER, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.HOPPER, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -505,7 +593,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={HopperBB} /></td>
+                            <td><img src={HopperBB} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.HOPPERBB, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.HOPPERBB, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.HOPPERBB, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -517,7 +605,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Tanker} /></td>
+                            <td><img src={Tanker} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.TANKER, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.TANKER, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.TANKER, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -529,7 +617,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={TankerNCO} /></td>
+                            <td><img src={TankerNCO} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.TANKERNCO, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.TANKERNCO, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.TANKERNCO, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -541,7 +629,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Boxcar} /></td>
+                            <td><img src={Boxcar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.BOXCAR, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.BOXCAR, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.BOXCAR, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -553,7 +641,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Stockcar} /></td>
+                            <td><img src={Stockcar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.STOCKCAR, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.STOCKCAR, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.STOCKCAR, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -565,7 +653,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={VentilatedBoxcar} /></td>
+                            <td><img src={VentilatedBoxcar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.VENTILATED_BOXCAR_CC, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.VENTILATED_BOXCAR_CC, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.VENTILATED_BOXCAR_CC, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -577,7 +665,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Watercar} /></td>
+                            <td><img src={Watercar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.WATERCAR, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.WATERCAR, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.WATERCAR, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -589,7 +677,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={OahuWaterCar} /></td>
+                            <td><img src={OahuWaterCar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.OAHU_WATER_CAR, 'unloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.OAHU_WATER_CAR, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.OAHU_WATER_CAR, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
@@ -601,7 +689,31 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Caboose} /></td>
+                            <td><img src={DrgwGondola33ft} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.DRGW_GONDOLA_33FT, 'unloaded' ]}><input type='color' /></Form.Item></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.DRGW_GONDOLA_33FT, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.DRGW_GONDOLA_33FT, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.DRGW_GONDOLA_33FT}.unloaded`, `colors.${FrameCarType.DRGW_GONDOLA_33FT}.partiallyloaded`, `colors.${FrameCarType.DRGW_GONDOLA_33FT}.fullyloaded` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={Sidedumpcar} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.SIDEDUMPCAR, 'unloaded' ]}><input type='color' /></Form.Item></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.SIDEDUMPCAR, 'partiallyloaded' ]}><input type='color' /></Form.Item></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.SIDEDUMPCAR, 'fullyloaded' ]}><input type='color' /></Form.Item></td>
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.SIDEDUMPCAR}.unloaded`, `colors.${FrameCarType.SIDEDUMPCAR}.partiallyloaded`, `colors.${FrameCarType.SIDEDUMPCAR}.fullyloaded` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={Caboose} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.CABOOSE ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td />
@@ -613,7 +725,31 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Waycar} /></td>
+                            <td><img src={DrgClass2Caboose} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.DRG_CLASS2_CABOOSE ]}><input type='color' /></Form.Item></td>
+                            <td />
+                            <td />
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.DRG_CLASS2_CABOOSE}` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={DsppBaggage} /></td>
+                            <td><Form.Item name={[ 'colors', FrameCarType.DSPP_BAGGAGE ]}><input type='color' /></Form.Item></td>
+                            <td />
+                            <td />
+                            <td><Button
+                                type="text"
+                                onClick={() => store.reset( `colors.${FrameCarType.DSPP_BAGGAGE}` )}
+                                title='Reset to default value'
+                                className='reset'
+                            ><ReloadOutlined /></Button></td>
+                        </tr>
+                        <tr>
+                            <td><img src={Waycar} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.WAYCAR ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td />
@@ -625,7 +761,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={Plow} /></td>
+                            <td><img src={Plow} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.PLOW ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td />
@@ -637,7 +773,7 @@ export function ColorSettings() {
                             ><ReloadOutlined /></Button></td>
                         </tr>
                         <tr>
-                            <td><img className='dark-mode-invert' src={COACH_DSPRR_1} /></td>
+                            <td><img src={COACH_DSPRR_1} /></td>
                             <td><Form.Item name={[ 'colors', FrameCarType.COACH_DSPRR_1 ]}><input type='color' /></Form.Item></td>
                             <td />
                             <td />

@@ -13,6 +13,9 @@ export interface MapContextData {
 
     currentPlayerName: string;
 
+    /** Internal name of the map that is played, e.g. LakeValley. */
+    mapName?: string;
+
     settings: IWorldSettings,
     preferences: IMapPreferences,
 

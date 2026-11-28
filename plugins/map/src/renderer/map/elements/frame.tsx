@@ -59,7 +59,7 @@ export const Frame = React.memo( function Frame( { data, index, frames }: { data
                 visible={tooltipVisible && mode !== MapMode.MINIMAP}
                 setVisible={setTooltipVisible}
             >
-                {definition.image && <img className='dark-mode-invert' src={definition.image} width={100} height={100} style={{ margin: '-10px auto 20px auto' }} alt="Tooltip Icon" />}
+                {definition.image && <img className={definition.tender ? 'dark-mode-invert' : undefined} src={definition.image} width={100} height={100} style={{ margin: '-10px auto 20px auto' }} alt="Tooltip Icon" />}
                 <Button onClick={() => {
                     setTooltipVisible( false );
                     setControlsVisible( true );
@@ -129,7 +129,7 @@ export const Frame = React.memo( function Frame( { data, index, frames }: { data
             visible={tooltipVisible && mode !== MapMode.MINIMAP}
             setVisible={setTooltipVisible}
         >
-            {definition.image && <img className='dark-mode-invert' src={definition.image} width={100} height={100} style={{ margin: '-10px auto 20px auto' }} alt="Tooltip Icon" />}
+            {definition.image && <img className={definition.tender ? 'dark-mode-invert' : undefined} src={definition.image} width={100} height={100} style={{ margin: '-10px auto 20px auto' }} alt="Tooltip Icon" />}
             <Button onClick={() => {
                 setTooltipVisible( false );
                 setControlsVisible( true );

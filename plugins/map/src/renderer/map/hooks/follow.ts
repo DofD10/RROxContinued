@@ -4,7 +4,10 @@ import { useWorld } from "@rrox-plugins/world/renderer";
 import { MapMode } from "../types";
 import { usePrevious } from "./previous";
 
-export type FollowingData<K extends keyof IWorld = keyof IWorld> = { array: K, index: number, apply: ( data: IWorld[ K ][ number ], map: L.Map ) => void } | null;
+// "mapName" is a text and not a list of objects, so it cannot be followed.
+export type FollowableKey = Exclude<keyof IWorld, 'mapName'>;
+
+export type FollowingData<K extends FollowableKey = FollowableKey> = { array: K, index: number, apply: ( data: IWorld[ K ][ number ], map: L.Map ) => void } | null;
 
 /**
  * Hook that handles all logic related to following elements on the map

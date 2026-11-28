@@ -17,7 +17,7 @@ export function useLocate( map?: L.Map ) {
         if( !location.state?.locate || !data || !map )
             return;
         
-        const { type, index } = location.state.locate as { type: keyof IWorld, index: number };
+        const { type, index } = location.state.locate as { type: Exclude<keyof IWorld, 'mapName'>, index: number };
         const item = data[ type ]?.[ index ];
 
         if( !item || !item.location )

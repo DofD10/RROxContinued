@@ -16,7 +16,7 @@ export function CouplingsBar( {
             const definition = FrameDefinitions[ frame.type ] ?? FrameDefinitions[ FrameCarType.UNKNOWN ];
 
             return <img
-                className='dark-mode-invert'
+                className={definition.tender ? 'dark-mode-invert' : undefined}
                 width={50}
                 style={{
                     transform: flipped ? 'scaleX(-1)' : undefined,

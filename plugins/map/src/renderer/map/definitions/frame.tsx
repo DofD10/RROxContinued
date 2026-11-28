@@ -54,6 +54,17 @@ import VentilatedBoxcarCC from '../../images/cars/CCventbox.png';
 import Watercar from '../../images/cars/CPRwatertank.png';
 import Ferries242 from '../../images/cars/FC242.png';
 import OahuWaterCar from '../../images/cars/oahu_watertank.png';
+import Class125 from '../../images/cars/class125.png';
+import Uintah062ST from '../../images/cars/uintah_062st.png';
+import Bellsgap from '../../images/cars/bellsgap.png';
+import Class47 from '../../images/cars/class47.png';
+import Femv480 from '../../images/cars/femv480.png';
+import RgsRotary from '../../images/cars/rgs_rotary.png';
+import Uintah2662t from '../../images/cars/uintah_2662t.png';
+import DrgClass2Caboose from '../../images/cars/drg_class2_caboose.png';
+import DsppBaggage from '../../images/cars/dspp_baggage.png';
+import Sidedumpcar from '../../images/cars/sidedumpcar.png';
+import DrgwGondola33ft from '../../images/cars/drgw_gondola_33ft.png';
 
 import HandcarIcon from '../../images/carsIcon/handcar.png';
 import PorterIcon from '../../images/carsIcon/porter_040.png';
@@ -110,6 +121,17 @@ import Lima280TenderIcon from '../../images/carsIcon/lima280_tender.png';
 import VentilatedBoxcarCCIcon from '../../images/carsIcon/CCventbox.png';
 import WatercarIcon from '../../images/carsIcon/CPRwatertank.png';
 import Ferries242Icon from '../../images/carsIcon/FC242.png';
+import Class125Icon from '../../images/carsIcon/class125.png';
+import Uintah062STIcon from '../../images/carsIcon/uintah_062st.png';
+import BellsgapIcon from '../../images/carsIcon/bellsgap.png';
+import Class47Icon from '../../images/carsIcon/class47.png';
+import Femv480Icon from '../../images/carsIcon/femv480.png';
+import RgsRotaryIcon from '../../images/carsIcon/rgs_rotary.png';
+import Uintah2662tIcon from '../../images/carsIcon/uintah_2662t.png';
+import DrgClass2CabooseIcon from '../../images/carsIcon/drg_class2_caboose.png';
+import DsppBaggageIcon from '../../images/carsIcon/dspp_baggage.png';
+import SidedumpcarIcon from '../../images/carsIcon/sidedumpcar.png';
+import DrgwGondola33ftIcon from '../../images/carsIcon/drgw_gondola_33ft.png';
 import OahuWaterCarIcon from '../../images/carsIcon/oahu_watertank.png';
 
 
@@ -170,6 +192,24 @@ export const FrameDefinitions: { [ key in FrameCarType ]: { image: string | null
     [ FrameCarType.VENTILATED_BOXCAR_CC ]: { image: Plantationcar_Boxcar, imageIcon: Plantationcar_BoxcarIcon, length: 725.6, engine: false, tender: false, freight: true, name: 'Ventilated Boxcar' },
     [ FrameCarType.WATERCAR ]: { image: Watercar, imageIcon: WatercarIcon, length: 725.6, engine: false, tender: false, freight: true, name: 'Water Tank Car' },
     [ FrameCarType.FERRIES_242_T ]: { image: Ferries242, imageIcon: Ferries242Icon, length: 828.2, engine: true, tender: false, freight: false, name: 'Ferries & Cliff House 242T' },
+    [ FrameCarType.CLASS125 ]: { image: Class125, imageIcon: Class125Icon, length: 830, engine: true, tender: false, freight: false, name: 'Class 125' },
+    // The game has no separate picture for the Class 125 tender, so the Cooke Mogul tender is used as a placeholder
+    [ FrameCarType.CLASS125_TENDER ]: { image: Cooke260Tender, imageIcon: Cooke260TenderIcon, length: 581.7, engine: false, tender: true, freight: false, name: 'Class 125 Tender' },
+    [ FrameCarType.UINTAH_062ST ]: { image: Uintah062ST, imageIcon: Uintah062STIcon, length: 520, engine: true, tender: false, freight: false, name: 'Uintah 0-6-2 ST' },
+    [ FrameCarType.DRGW_GONDOLA_33FT ]: { image: DrgwGondola33ft, imageIcon: DrgwGondola33ftIcon, length: 640, engine: false, tender: false, freight: true, name: 'D&RGW Gondola 33ft' },
+    // New vehicles. The game has no separate pictures for tenders, so the Cooke Mogul tender is used as a placeholder
+    [ FrameCarType.BELLSGAP ]: { image: Bellsgap, imageIcon: BellsgapIcon, length: 800, engine: true, tender: false, freight: false, name: 'Bells Gap' },
+    [ FrameCarType.BELLSGAP_TENDER ]: { image: Cooke260Tender, imageIcon: Cooke260TenderIcon, length: 600, engine: false, tender: true, freight: false, name: 'Bells Gap Tender' },
+    [ FrameCarType.CLASS47 ]: { image: Class47, imageIcon: Class47Icon, length: 880, engine: true, tender: false, freight: false, name: 'Class 47' },
+    [ FrameCarType.CLASS47_TENDER ]: { image: Cooke260Tender, imageIcon: Cooke260TenderIcon, length: 620, engine: false, tender: true, freight: false, name: 'Class 47 Tender' },
+    [ FrameCarType.FEMV480 ]: { image: Femv480, imageIcon: Femv480Icon, length: 830, engine: true, tender: false, freight: false, name: 'FEMV 480' },
+    [ FrameCarType.FEMV480_TENDER ]: { image: Cooke260Tender, imageIcon: Cooke260TenderIcon, length: 600, engine: false, tender: true, freight: false, name: 'FEMV 480 Tender' },
+    [ FrameCarType.RGS_ROTARY ]: { image: RgsRotary, imageIcon: RgsRotaryIcon, length: 900, engine: true, tender: false, freight: false, name: 'RGS Rotary Snowplow' },
+    [ FrameCarType.RGS_ROTARY_TENDER ]: { image: Cooke260Tender, imageIcon: Cooke260TenderIcon, length: 600, engine: false, tender: true, freight: false, name: 'RGS Rotary Tender' },
+    [ FrameCarType.UINTAH_2662T ]: { image: Uintah2662t, imageIcon: Uintah2662tIcon, length: 900, engine: true, tender: false, freight: false, name: 'Uintah 2-6-6-2 T' },
+    [ FrameCarType.DRG_CLASS2_CABOOSE ]: { image: DrgClass2Caboose, imageIcon: DrgClass2CabooseIcon, length: 540, engine: false, tender: false, freight: false, name: 'D&RG Class 2 Caboose' },
+    [ FrameCarType.DSPP_BAGGAGE ]: { image: DsppBaggage, imageIcon: DsppBaggageIcon, length: 981, engine: false, tender: false, freight: false, name: 'DSP&P Baggage Coach' },
+    [ FrameCarType.SIDEDUMPCAR ]: { image: Sidedumpcar, imageIcon: SidedumpcarIcon, length: 640, engine: false, tender: false, freight: true, name: 'Side Dump Car' },
     [ FrameCarType.OAHU_WATER_CAR ]: { image: OahuWaterCar, imageIcon: OahuWaterCarIcon, length: 331.2, engine: false, tender: false, freight: true, name: 'Oahu Water Tank Car' },
 
     [ FrameCarType.UNKNOWN ]: { image: null, imageIcon: null, length: 500, engine: false, tender: false, freight: false, name: 'Unknown' },
