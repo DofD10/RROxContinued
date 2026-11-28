@@ -16,6 +16,6 @@ export abstract class Aturntable extends AActor {
     /**
      * An object property containing information of a subobject.
      */
-    @Property.Object( "DeckMesh", () => USceneComponent )
+    @Property.Object( "TurntableMeshComp", () => USceneComponent )
     public deckmesh: USceneComponent;    
 }

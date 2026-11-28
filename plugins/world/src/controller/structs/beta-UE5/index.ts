@@ -4,12 +4,14 @@ import * as BP_Player_Conductor from './BP_Player_Conductor';
 import * as CoreUObject from './CoreUObject';
 import * as Engine from './Engine';
 import * as BP_turntable from './BP_turntable';
+import * as BP_arrGameInstance from './BP_arrGameInstance';
 
 export {
     arr,
     BP_SplineTracks,
     BP_Player_Conductor,
     BP_turntable,
+    BP_arrGameInstance,
     CoreUObject,
     Engine
 }

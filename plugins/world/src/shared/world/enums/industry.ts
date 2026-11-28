@@ -31,6 +31,19 @@ export enum IndustryType {
 	LARGE_ENGINE_SHED_OLD = 43,
 	WOOD_RICK = 44,
 
+    // Added for the UE5 game update
+	WATER_WELL = 50,
+	CATTLE_FARM = 51,
+	MEAT_PACKING_PLANT = 52,
+	GOLD_MINE = 53,
+	GOLD_SMELTER = 54,
+	STAMP_MILL = 55,
+	RED_MOUNTAIN_DEPOT = 56,
+	FREIGHT_DEPOT_PIER = 57,
+	PINE_VALLEY_ENGINE_HOUSE = 58,
+	GOLD_DREDGE = 59,
+	SAND_HOUSE = 60,
+
     // The values below do not exist in the game. The numeric industry types were replaced with strings.
     // We keep using numeric types in RROx for backwards compatability
     WHEAT_FARM = 101,
@@ -40,7 +53,7 @@ export enum IndustryType {
 const unknownIndustryTypes = new Set<string>();
 
 export function industryNameToIndustryType(name: string): IndustryType {
-    switch(name) {
+    switch(name.toLowerCase()) {
         case 'logcamp':
             return IndustryType.LOGGING_CAMP;
         case 'sawmill':
@@ -51,7 +64,7 @@ export function industryNameToIndustryType(name: string): IndustryType {
             return IndustryType.IRONWORKS;
         case 'oilfield':
             return IndustryType.OILFIELD;
-        case 'Refinery':
+        case 'refinery':
             return IndustryType.REFINERY;
         case 'coalmine':
             return IndustryType.COALMINE;
@@ -77,6 +90,7 @@ export function industryNameToIndustryType(name: string): IndustryType {
         case 'coaltower':
             return IndustryType.COALINGTOWER;
         case 'telegraphoffice':
+        case 'railexpressagency':
             return IndustryType.TELEGRAPH_OFFICE;
         case 'watertower_kanaskat_style1':
             return IndustryType.KANASKATWATERTOWER_RED;
@@ -105,12 +119,34 @@ export function industryNameToIndustryType(name: string): IndustryType {
             return IndustryType.LARGE_ENGINE_SHED_BEIGE;
         case 'engineshed_style4':
             return IndustryType.LARGE_ENGINE_SHED_OLD;
-        case 'Woodrick':
+        case 'woodrick':
             return IndustryType.WOOD_RICK;
-        case 'WheatFarm':
+        case 'wheatfarm':
             return IndustryType.WHEAT_FARM;
         case 'watertower_small':
             return IndustryType.WATERTOWER_SMALL;
+        case 'waterwell':
+            return IndustryType.WATER_WELL;
+        case 'cattlefarm':
+            return IndustryType.CATTLE_FARM;
+        case 'meatpackingplant':
+            return IndustryType.MEAT_PACKING_PLANT;
+        case 'goldmine':
+            return IndustryType.GOLD_MINE;
+        case 'goldsmelter':
+            return IndustryType.GOLD_SMELTER;
+        case 'stampmill':
+            return IndustryType.STAMP_MILL;
+        case 'redmountaindepot':
+            return IndustryType.RED_MOUNTAIN_DEPOT;
+        case 'freightdepotpier':
+            return IndustryType.FREIGHT_DEPOT_PIER;
+        case 'pinevalleyenginehouse':
+            return IndustryType.PINE_VALLEY_ENGINE_HOUSE;
+        case 'golddredge':
+            return IndustryType.GOLD_DREDGE;
+        case 'sandhouse':
+            return IndustryType.SAND_HOUSE;
         default:
             if(!unknownIndustryTypes.has(name)) {
                 console.log('Unknown industry name', name);

@@ -30,12 +30,6 @@ export class Aboiler extends AActor {
     /**
      * A `float` number property (contains decimal digits).
      */
-    @Property.Float( "PressureLoss" )
-    public pressureloss: float;
-    
-    /**
-     * A `float` number property (contains decimal digits).
-     */
     @Property.Float( "CurrentPressureAdd" )
     public currentpressureadd: float;
     

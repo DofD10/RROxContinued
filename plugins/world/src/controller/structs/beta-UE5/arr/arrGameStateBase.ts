@@ -6,6 +6,7 @@ import { Aindustry } from "./industry";
 import { Asandhouse } from "./sandhouse";
 import { ASplineActor } from "./SplineActor";
 import { Aturntable } from "./turntable";
+import { AsplineCarManager } from "./splineCarManager";
 import { Awatertower } from "./watertower";
 
 @Struct( "Class arr.ARRGameStateBase" )
@@ -27,7 +28,7 @@ export class AarrGameStateBase extends AGameStateBase {
      * An array containing:
      * String property
      */
-    @Property.Array( "playerNameArray", [] )
+    @Property.Array( "PlayerNameArray", [] )
     public playernamearray: Array<string>;
     
     /**
@@ -71,5 +72,11 @@ export class AarrGameStateBase extends AGameStateBase {
      */
     @Property.Array( "FrameCarArray", [ () => Aframecar ] )
     public FrameCarArray: Array<Aframecar>;
+
+    /**
+     * Game update: manager that keeps the list of all cars (RegisteredFramecars).
+     */
+    @Property.Object( "CarManager", () => AsplineCarManager )
+    public CarManager: AsplineCarManager;
     
 }

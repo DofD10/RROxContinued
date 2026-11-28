@@ -1,5 +1,5 @@
 import { NameRef, Property, Struct, StructInfo } from "@rrox/api";
-import { ACharacter } from "../Engine/Character";
+import { AActor } from "../Engine/Actor";
 import { Aairbrake } from "./airbrake";
 import { Ajohnsonbar } from "./johnsonbar";
 import { Aregulator } from "./regulator";
@@ -12,7 +12,8 @@ import { AFreight } from "./freight";
 import { Acoupler } from "./coupler";
 
 @Struct( "Class arr.Framecar" )
-export class Aframecar extends ACharacter {
+// Game update: a frame car is now a plain Actor (it used to be a Character).
+export class Aframecar extends AActor {
 
     constructor( struct: StructInfo<Aframecar> ) {
         super( struct );
@@ -35,13 +36,14 @@ export class Aframecar extends ACharacter {
     /**
      * A string property.
      */
-    @Property.Text( "framename" )
+    @Property.Text( "FrameName" )
     public framename: string;
     
     /**
-     * A `float` number property (contains decimal digits).
+     * Current speed in meters per second.
+     * (Game update: was "CurrentSpeedCms", now "VelocityMetersPerSecond")
      */
-    @Property.Float( "CurrentSpeedCms" )
+    @Property.Float( "VelocityMetersPerSecond" )
     public currentspeedms: float;
     
     /**
@@ -126,11 +128,66 @@ export class Aframecar extends ACharacter {
     public MyCouplerRear: Acoupler;
 
     /**
+     * Game update: coupling state now lives on the car itself.
+     * The car that is coupled to the front coupler (empty when not coupled).
+     */
+    @Property.Object( "CoupledCarFront", () => Aframecar )
+    public CoupledCarFront: Aframecar;
+
+    /**
+     * The car that is coupled to the rear coupler (empty when not coupled).
+     */
+    @Property.Object( "CoupledCarRear", () => Aframecar )
+    public CoupledCarRear: Aframecar;
+
+    /**
      * @param Vehicle Object property
      * @param Value Float number property
      * @flags Net, Native, Event, Public, NetServer, BlueprintCallable
      */
     @Property.Function( "Function arr.framecar.ServerSetWhistle", [ [ () => Aframecar ], [] ] )
     public ServerSetWhistle: ( Vehicle: Aframecar, Value: float ) => Promise<void>;
+
+    /**
+     * Game update (UE5): the controls are now set directly on the frame car
+     * (replaces the old SCharacter.ServerSetRaycast* functions).
+     */
+    @Property.Function( "Function arr.Framecar.ControlsSetRegulatorValue", [ [] ] )
+    public ControlsSetRegulatorValue: ( Value: float ) => Promise<void>;
+
+    @Property.Function( "Function arr.Framecar.ControlsSetBrakeValue", [ [] ] )
+    public ControlsSetBrakeValue: ( Value: float ) => Promise<void>;
+
+    @Property.Function( "Function arr.Framecar.ControlsSetReverserValue", [ [] ] )
+    public ControlsSetReverserValue: ( Value: float ) => Promise<void>;
+
+    @Property.Function( "Function arr.Framecar.ControlsSetWhistleValue", [ [] ] )
+    public ControlsSetWhistleValue: ( Value: float ) => Promise<void>;
+
+    @Property.Function( "Function arr.Framecar.ControlsSetGeneratorValue", [ [] ] )
+    public ControlsSetGeneratorValue: ( Value: float ) => Promise<void>;
+
+    @Property.Function( "Function arr.Framecar.ControlsSetCompressorValue", [ [] ] )
+    public ControlsSetCompressorValue: ( Value: float ) => Promise<void>;
+
+    /**
+     * Game update (UE5): applies the value that was set with ControlsSet*Value.
+     */
+    @Property.Function( "Function arr.Framecar.ApplyControlsRegulator", [] )
+    public ApplyControlsRegulator: () => Promise<void>;
+
+    @Property.Function( "Function arr.Framecar.ApplyControlBrake", [] )
+    public ApplyControlBrake: () => Promise<void>;
+
+    @Property.Function( "Function arr.Framecar.ApplyControlReverser", [] )
+    public ApplyControlReverser: () => Promise<void>;
+
+    @Property.Function( "Function arr.Framecar.ApplyControlGenerator", [] )
+    public ApplyControlGenerator: () => Promise<void>;
+
+    @Property.Function( "Function arr.Framecar.ApplyControlCompressor", [] )
+    public ApplyControlCompressor: () => Promise<void>;
+
+
 
 }

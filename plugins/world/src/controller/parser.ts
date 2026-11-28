@@ -3,6 +3,7 @@ import WorldPlugin from ".";
 import { IndustryType, FrameCarType, IFrameCar, IIndustry, ILocation, IPlayer, IRotation, ISandhouse, ISpline, ISplineSegment, IStorage, ISwitch, ITurntable, IWatertower, ProductType, ISplineTrack, Log, industryNameToIndustryType } from "../shared";
 import { Structs } from './structs/types';
 import { freightTypeToProductType } from "./structs/beta-UE5/arr/efreighttype";
+import * as BetaStructs from "./structs/beta-UE5";
 
 export class WorldParser {
 
@@ -18,13 +19,38 @@ export class WorldParser {
 
     private loggedUnknownFrameCarTypes = new Set<string>();
 
+    // Game update: type names changed their capitalisation (e.g. Porter_040 instead of porter_040), so compare case-insensitive.
+    private frameCarTypeLookup = new Map<string, FrameCarType>(
+        Object.values( FrameCarType ).map( ( t ) => [ String( t ).toLowerCase(), t ] as [ string, FrameCarType ] )
+    );
+
+    // Alternative spellings of the new vehicles (the exact in-game names are not confirmed for all of them)
+    private frameCarTypeAliases: [ string, FrameCarType ][] = [
+        [ 'bellsgap', FrameCarType.BELLSGAP ],
+        [ 'bellsgaptender', FrameCarType.BELLSGAP_TENDER ],
+        [ 'class47_resave', FrameCarType.CLASS47 ],
+        [ 'class47_tender_resave', FrameCarType.CLASS47_TENDER ],
+        [ 'femv', FrameCarType.FEMV480 ],
+        [ 'femv_480', FrameCarType.FEMV480 ],
+        [ 'femv_480_tender', FrameCarType.FEMV480_TENDER ],
+        [ 'rgs_rotary_resaved', FrameCarType.RGS_ROTARY ],
+        [ 'rgs_rotary_tender_renamed', FrameCarType.RGS_ROTARY_TENDER ],
+        [ 'drg_caboose_class2', FrameCarType.DRG_CLASS2_CABOOSE ],
+        [ 'dspp_baggagecoach', FrameCarType.DSPP_BAGGAGE ],
+    ];
+
     public parseFrameCar( frameCar: Structs.Aframecar, frameCars?: Structs.Aframecar[] ): IFrameCar {
+        if( this.frameCarTypeAliases.length ) {
+            this.frameCarTypeAliases.forEach( ( [ alias, type ] ) => this.frameCarTypeLookup.set( alias, type ) );
+            this.frameCarTypeAliases = [];
+        }
         const queryAction = this.plugin.controller.getAction( Actions.QUERY );
 
         let type = FrameCarType.UNKNOWN;
         if(typeof frameCar.FrameType === 'string') {
-            if(Object.values(FrameCarType).includes(frameCar.FrameType as FrameCarType)) {
-                type = frameCar.FrameType as FrameCarType;
+            const known = this.frameCarTypeLookup.get( frameCar.FrameType.toLowerCase() );
+            if(known) {
+                type = known;
             } else {
                 if(frameCar.FrameType && !this.loggedUnknownFrameCarTypes.has(frameCar.FrameType)) {
                     Log.warn(`Unknown frame car type: ${frameCar.FrameType}`);
@@ -34,8 +60,10 @@ export class WorldParser {
                 type = FrameCarType.UNKNOWN;
             }
         } else {
-            type = frameCar.FrameType?.getValue() as FrameCarType;
-            if(!type || !Object.values(FrameCarType).includes(type)) {
+            const rawType = frameCar.FrameType?.getValue() as string;
+            type = ( rawType ? this.frameCarTypeLookup.get( rawType.toLowerCase() ) : undefined ) as FrameCarType;
+            if(!type) {
+                type = rawType as FrameCarType;
                 if(type && !this.loggedUnknownFrameCarTypes.has(type)) {
                     Log.warn(`Unknown frame car type: ${type}`);
                     this.loggedUnknownFrameCarTypes.add(type);
@@ -90,8 +118,8 @@ export class WorldParser {
                 cranes: [],
             } : undefined,
             couplers: {
-                front: this.parseCoupler( frameCar.MyCouplerFront, frameCars ),
-                rear : this.parseCoupler( frameCar.MyCouplerRear, frameCars ),
+                front: this.parseCoupler( ( frameCar as BetaStructs.arr.Aframecar ).CoupledCarFront, frameCars ),
+                rear : this.parseCoupler( ( frameCar as BetaStructs.arr.Aframecar ).CoupledCarRear, frameCars ),
             },
             syncedControls: this.plugin.controlsSync.synchronizedEngines.some( ( fc ) => queryAction.equals( fc, frameCar ) ),
         }
@@ -162,44 +190,6 @@ export class WorldParser {
             location: this.parseActorLocation( ind ),
             rotation: this.parseActorRotation( ind ),
         } 
-
-        // COAL TOWER STUPIDITY
-        if(ind.educt1type) {
-            industry.educts.push( {
-                currentAmount: ind.educt1amount,
-                maxAmount: ind.educt1amountmax,
-                types: ind.educt1type.split(',') as ProductType[],
-                cranes: [],
-                location: {
-                    X: 0,
-                    Y: 0,
-                    Z: 0,
-                },
-                rotation: {
-                    Pitch: 0,
-                    Yaw: 0,
-                    Roll: 0
-                }
-            } );
-        }
-        if(ind.product1type) {
-            industry.products.push( {
-                currentAmount: ind.product1amount,
-                maxAmount: ind.product1amountmax,
-                types: ind.product1type.split(',') as ProductType[],
-                cranes: [],
-                location: {
-                    X: 0,
-                    Y: 0,
-                    Z: 0,
-                },
-                rotation: {
-                    Pitch: 0,
-                    Yaw: 0,
-                    Roll: 0
-                }
-            } );
-        }
 
         return industry;
     }
@@ -337,22 +327,22 @@ export class WorldParser {
         }
     }
 
-    private parseCoupler( coupler?: Structs.Acoupler, frameCars?: Structs.Aframecar[] ) {
+    /**
+     * Game update: the car stores the car it is coupled to (CoupledCarFront / CoupledCarRear).
+     * No other car means: not coupled.
+     */
+    private parseCoupler( otherCar?: BetaStructs.arr.Aframecar, frameCars?: Structs.Aframecar[] ) {
         const queryAction = this.plugin.controller.getAction( Actions.QUERY );
 
-        if( !coupler )
-            return undefined;
-    
-        let index = coupler.OtherCoupler ? frameCars?.findIndex(
-            ( f2 ) => ( coupler.OtherCoupler && f2.MyCouplerFront && queryAction.equals( coupler.OtherCoupler, f2.MyCouplerFront ) )
-                || ( coupler.OtherCoupler && f2.MyCouplerRear && queryAction.equals( coupler.OtherCoupler, f2.MyCouplerRear ) )
+        let index = otherCar ? frameCars?.findIndex(
+            ( f2 ) => queryAction.equals( otherCar, f2 )
         ) : undefined;
 
         if( index !== undefined && index < 0 )
             index = undefined;
 
         return {
-            isCoupled: coupler.bIsCoupled,
+            isCoupled: !!otherCar,
             coupledToIndex: index
         }
     }

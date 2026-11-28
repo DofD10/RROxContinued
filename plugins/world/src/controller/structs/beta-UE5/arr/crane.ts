@@ -22,5 +22,17 @@ export class Acrane extends AActor {
      */
     @Property.Function( "Function arr.crane.LoadFreight" )
     public LoadFreight: () => Promise<void>;
+
+    /**
+     * Game update (UE5): the crane is toggled directly (replaces SCharacter.ServerUseCrane).
+     */
+    @Property.Function( "Function arr.Crane.ToggleCrane", [] )
+    public ToggleCrane: () => Promise<void>;
+
+    @Property.Function( "Function arr.Crane.StartCrane", [] )
+    public StartCrane: () => Promise<void>;
+
+    @Property.Function( "Function arr.Crane.StopCrane", [] )
+    public StopCrane: () => Promise<void>;
  
 }

@@ -1,9 +1,10 @@
 {
     "name": "@rrox-plugins/world",
-    "version": "1.1.19",
+    "version": "1.4.0",
     "description": "World Loader Plugin",
-    "author": "_tom()",
+    "author": "DofD10",
     "contributors": [
+        "_tom() (original author of RROx)",
         "Mordred"
     ],
     "rrox": {

@@ -62,6 +62,8 @@ export class World {
         } );
     }
 
+    private lastLoggedCarCount = -1;
+
     async prepare() {
         const data = this.plugin.controller.getAction( Actions.QUERY );
 
@@ -69,6 +71,7 @@ export class World {
 
         await this.getKismetSystemLibrary();
         await this.getWorld();
+        await this.logMapName();
 
         const playerQuery = ( player: QueryBuilder<Structs.APlayerState> ) => [
             player.PlayerNamePrivate,
@@ -108,10 +111,8 @@ export class World {
             car.MyFreight.currentfreighttype,
             car.MyFreight.RootComponent.RelativeLocation,
             car.MyFreight.RootComponent.RelativeRotation,
-            car.MyCouplerFront.OtherCoupler,
-            car.MyCouplerFront.bIsCoupled,
-            car.MyCouplerRear.OtherCoupler,
-            car.MyCouplerRear.bIsCoupled,
+            ( car as QueryBuilder<BetaStructs.arr.Aframecar> ).CoupledCarFront,
+            ( car as QueryBuilder<BetaStructs.arr.Aframecar> ).CoupledCarRear,
         ];
 
         const switchQuery = ( sw: QueryBuilder<Structs.ASwitch> ) => [
@@ -185,13 +186,6 @@ export class World {
                         crane.RootComponent.AttachParent.RelativeRotation,
                     ]).flat(),
                 ] ).flat(),
-    
-                ind.educt1type,
-                ind.educt1amount,
-                ind.educt1amountmax,
-                ind.product1type,
-                ind.product1amount,
-                ind.product1amountmax
             ];
 
             if('IndustryName' in ind) {
@@ -219,7 +213,7 @@ export class World {
                 playerQuery( gameState.PlayerArray.all() ),
     
                 // Query frames
-                frameCarQuery( gameState.FrameCarArray.all() ),
+                frameCarQuery( ( gameState as QueryBuilder<BetaStructs.arr.AarrGameStateBase> ).CarManager.RegisteredFramecars.all() ),
     
                 // Query industries
                 industryQuery( gameState.IndustryArray.all() ),
@@ -266,12 +260,8 @@ export class World {
 
         this.turntableQuery = await data.prepareQuery( this.structs.arr.Aturntable as StructConstructor<Structs.Aturntable>, turntableQuery );
 
-        this.hasSplineTracks = (await data.getReference(this.structs.BP_SplineTracks.ABP_SplineTrack_DriveTrack_C)) !== null;
-
-		// Secondary check for new splines after Drill track removed (and factory added).
-		if (this.hasSplineTracks == false){
-			this.hasSplineTracks = (await data.getReference(this.structs.BP_SplineTracks.ABP_SplineTrack_914_SPAWN_C)) !== null;
-		}
+        // Game update: the old DriveTrack/SPAWN classes are gone. Standard ballast track exists in every current version.
+        this.hasSplineTracks = (await data.getReference(this.structs.BP_SplineTracks.ABP_SplineTrack_914_h01_C)) !== null;
 		
         Log.info('Has beta spline tracks: ' + this.hasSplineTracks);;
 		
@@ -542,7 +532,7 @@ export class World {
 
         this.parseWorld( {
             players     : data?.PlayerArray,
-            frameCars   : data?.FrameCarArray,
+            frameCars   : ( data as BetaStructs.arr.AarrGameStateBase | null )?.CarManager?.RegisteredFramecars,
             industries  : data?.IndustryArray,
             sandhouses  : data && 'SandhouseArray' in data ? data.SandhouseArray : sandhouses,
             switches    : data && 'SwitchArray' in data ? data.SwitchArray : undefined,
@@ -649,6 +639,11 @@ export class World {
             splineTracks: data.splineTracks || this.data.splineTracks,
         };
         
+        if ( this.lastLoggedCarCount !== completeData.frameCars.length ) {
+            this.lastLoggedCarCount = completeData.frameCars.length;
+            Log.info( `Frame cars read from game: ${completeData.frameCars.length}` );
+        }
+
         const world: IWorld = {
             players: completeData.players.map( ( d ) => this.plugin.parser.parsePlayer( d ) ),
             frameCars: completeData.frameCars.map( ( d ) => this.plugin.parser.parseFrameCar( d, completeData.frameCars ) ),
@@ -659,7 +654,10 @@ export class World {
             industries: completeData.industries.map( ( d ) => this.plugin.parser.parseIndustry( d ) ),
             splines: completeData.splines.map( ( d ) => this.plugin.parser.parseSpline( d ) ),
             splineTracks: completeData.splineTracks.map( ( d ) => this.plugin.parser.parseSplineTrack( d ) ),
+            mapName: this.mapName,
         };
+
+        this.logWorldExtent( world );
 
         this.data = completeData;
 
@@ -668,6 +666,48 @@ export class World {
         return world;
     }
 	
+    private mapName = '';
+
+    private lastExtentKey = '';
+
+    /** Logs the area covered by tracks/industries/cars, to find out how big the current map is. */
+    private logWorldExtent( world: IWorld ) {
+        const points: ILocation[] = [
+            ...world.splineTracks.map( ( t ) => t.location ),
+            ...world.splineTracks.map( ( t ) => t.locationEnd ),
+            ...world.industries.map( ( i ) => i.location ),
+            ...world.frameCars.map( ( f ) => f.location ),
+            ...world.players.map( ( p ) => p.location ),
+        ].filter( ( l ) => l && isFinite( l.X ) && isFinite( l.Y ) );
+        if ( points.length === 0 )
+            return;
+
+        const key = `${world.splineTracks.length}/${world.industries.length}`;
+        if ( key === this.lastExtentKey )
+            return;
+        this.lastExtentKey = key;
+
+        const xs = points.map( ( p ) => p.X ), ys = points.map( ( p ) => p.Y );
+        Log.info( `World extent (tracks ${world.splineTracks.length}, industries ${world.industries.length}): X ${Math.round( Math.min( ...xs ) )}..${Math.round( Math.max( ...xs ) )}, Y ${Math.round( Math.min( ...ys ) )}..${Math.round( Math.max( ...ys ) )}` );
+        const inds = world.industries.slice( 0, 40 ).map( ( i ) => `${i.type}@${Math.round( i.location.X )},${Math.round( i.location.Y )}` );
+        Log.info( `Industries: ${inds.join( '; ' )}` );
+    }
+
+    private async logMapName() {
+        try {
+            const data = this.plugin.controller.getAction( Actions.QUERY );
+            const ref = await data.getReference( BetaStructs.BP_arrGameInstance.ABP_arrGameInstance_C as any );
+            const instances = ref ? await ref.getInstances( 1 ) : null;
+            if ( !instances || instances.length < 1 )
+                return Log.info( 'Map name: game instance not found' );
+            const result = await data.query( await data.prepareQuery( BetaStructs.BP_arrGameInstance.ABP_arrGameInstance_C as any, ( gi: any ) => [ gi.GameLevel ] ), instances[ 0 ] );
+            this.mapName = String( ( result as any )?.GameLevel ?? '' );
+            Log.info( `Map name (GameLevel): ${this.mapName}` );
+        } catch ( e ) {
+            Log.warn( 'Could not read map name', e );
+        }
+    }
+
 	public async getHeight( position: ILocation2D ) {
 		// Get the height of the given position
 		var checkHeight = 50000; // Height to do the collision checks from.
@@ -788,14 +828,9 @@ export class World {
             if( !latestSwitch )
                 return Log.warn( `Cannot change switch as it's state could not be retrieved.` );
 
-            if(latestSwitch.maxSwitchState === latestSwitch.switchstate) {
-                for(let i = 0; i < latestSwitch.maxSwitchState; i++) {
-                    await character.ServerSetSplineTrackSwitch(switchInstance, false);
-                    await new Promise((resolve) => setTimeout(resolve, 100));
-                }
-            } else {
-                await character.ServerSetSplineTrackSwitch(switchInstance, true);
-            }
+            // Game update: the game now only offers "increase state" (it cycles through the states itself).
+            Log.info( `Changing switch: state ${latestSwitch.switchstate} of max ${latestSwitch.maxSwitchState}` );
+            await ( character as BetaStructs.arr.ASCharacter ).ServerIncreaseSplineTrackSwitchState( switchInstance );
         }
     }
 
@@ -867,45 +902,57 @@ export class World {
         if( !this.settings.get( 'features.controlEngines' ) )
             return;
 
-        const character = await this.getCharacter();
-        if( !character )
-            return Log.warn( `Cannot change controls as no character could be found.` );
+        // Game update (UE5): the controls are now set directly on the frame car.
+        const car = frameCar as BetaStructs.arr.Aframecar;
 
         switch( type ) {
             case FrameCarControl.Brake: {
-                if( frameCar.MyBrake == null )
+                if( car.MyBrake == null )
                     break;
-                await character.ServerSetRaycastBake( frameCar.MyBrake, value );
+                Log.info( `Setting brake to ${value} on car '${car.framename}'` );
+                await car.ControlsSetBrakeValue( value );
+                await car.ApplyControlBrake();
                 break;
             }
             case FrameCarControl.Regulator: {
-                if( frameCar.MyRegulator == null )
+                if( car.MyRegulator == null )
                     break;
-                await character.ServerSetRaycastRegulator( frameCar.MyRegulator, value );
+                Log.info( `Setting regulator to ${value} on car '${car.framename}'` );
+                await car.ControlsSetRegulatorValue( value );
+                await car.ApplyControlsRegulator();
                 break;
             }
             case FrameCarControl.Reverser: {
-                if( frameCar.MyReverser == null )
+                if( car.MyReverser == null )
                     break;
-                await character.ServerSetRaycastReverser( frameCar.MyReverser, value );
+                Log.info( `Setting reverser to ${value} on car '${car.framename}'` );
+                await car.ControlsSetReverserValue( value );
+                await car.ApplyControlReverser();
                 break;
             }
             case FrameCarControl.Whistle: {
-                if( frameCar.Mywhistle == null )
+                if( car.Mywhistle == null )
                     break;
-                await frameCar.ServerSetWhistle( frameCar as any, value );
+                const character = await this.getCharacter();
+                if( !character )
+                    return Log.warn( `Cannot change controls as no character could be found.` );
+                await ( character as BetaStructs.arr.ASCharacter ).ServerSetFramecarWhistle( car, value );
                 break;
             }
             case FrameCarControl.Generator: {
-                if( frameCar.Myhandvalvegenerator == null )
+                if( car.Myhandvalvegenerator == null )
                     break;
-                await character.ServerSetRaycastHandvalve( frameCar.Myhandvalvegenerator, value );
+                Log.info( `Setting generator to ${value} on car '${car.framename}'` );
+                await car.ControlsSetGeneratorValue( value );
+                await car.ApplyControlGenerator();
                 break;
             }
             case FrameCarControl.Compressor: {
-                if( frameCar.Myhandvalvecompressor == null )
+                if( car.Myhandvalvecompressor == null )
                     break;
-                await character.ServerSetRaycastHandvalve( frameCar.Myhandvalvecompressor, value );
+                Log.info( `Setting compressor to ${value} on car '${car.framename}'` );
+                await car.ControlsSetCompressorValue( value );
+                await car.ApplyControlCompressor();
                 break;
             }
         }
@@ -917,18 +964,11 @@ export class World {
             return Log.warn( `Cannot reset FrameCar as this frameCar could not be found.` );
 		
 		// Attempt to turn off the regulator and apply the brakes on the FrameCar.
-		const character = await this.getCharacter();
-        if ( character ){
-            // Found Server Character (required to setControls on the FrameCar).
-			
-			// Set the Regulator (if it is not null, aka it exists)
-			if ( frameCar.MyRegulator != null )
-                await character.ServerSetRaycastRegulator( frameCar.MyRegulator, 0 );
-			
-			// Set the Brake
-			if ( frameCar.MyBrake != null )
-                await character.ServerSetRaycastBake( frameCar.MyBrake, 100 );
-		}
+		const resetCar = frameCar as BetaStructs.arr.Aframecar;
+		if ( resetCar.MyRegulator != null )
+			await resetCar.ControlsSetRegulatorValue( 0 );
+		if ( resetCar.MyBrake != null )
+			await resetCar.ControlsSetBrakeValue( 1 );
 		
 		// Get current location and rotation.
 		const location = await frameCar.K2_GetActorLocation();
@@ -968,7 +1008,7 @@ export class World {
 			if (storageInstance instanceof this.structs.arr.Astorage) {
 				var craneInstance = this.getStorageCrane(storageInstance, craneNumber);
 				if (craneInstance instanceof this.structs.arr.Acrane) {
-					await character.ServerUseCrane( craneInstance as any );
+					await ( craneInstance as BetaStructs.arr.Acrane ).ToggleCrane();
 				}
 				else {
 					Log.warn('Cannot use crane as craneInstance is invalid.');

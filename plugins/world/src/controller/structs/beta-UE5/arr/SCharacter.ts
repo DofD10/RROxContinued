@@ -8,6 +8,7 @@ import { ASplineTrack } from "./SplineTrack";
 import { ASwitch } from "./Switch";
 import { Awhistle } from "./whistle";
 import { Acrane } from "./crane";
+import { Aframecar } from "./framecar";
 import { Achute } from "./chute";
 
 @Struct( "Class arr.SCharacter" )
@@ -106,6 +107,20 @@ export class ASCharacter extends ACharacter {
      */
     @Property.Function( "Function arr.SCharacter.ServerSetSplineTrackSwitch", [ [ () => ASplineTrack ], [] ] )
     public ServerSetSplineTrackSwitch: ( Track: ASplineTrack, SwitchUp: boolean ) => Promise<void>;
+
+    /**
+     * Game update (UE5): replaces Framecar.ServerSetWhistle.
+     */
+    @Property.Function( "Function arr.SCharacter.ServerSetFramecarWhistle", [ [ () => Aframecar ], [] ] )
+    public ServerSetFramecarWhistle: ( Framecar: Aframecar, whistlePercent: float ) => Promise<void>;
+
+    /**
+     * Game update: ServerSetSplineTrackSwitch was replaced by this function.
+     * @param SplineTrackSwitch Object property
+     * @flags Net, NetReliable, Native, Event, Protected, NetServer, BlueprintCallable
+     */
+    @Property.Function( "Function arr.SCharacter.ServerIncreaseSplineTrackSwitchState", [ [ () => ASplineTrack ] ] )
+    public ServerIncreaseSplineTrackSwitchState: ( SplineTrackSwitch: ASplineTrack ) => Promise<void>;
     
 	/**
      * @param crane Object property

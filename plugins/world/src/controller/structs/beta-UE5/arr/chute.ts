@@ -24,7 +24,7 @@ export class Achute extends AActor {
     /**
      * @flags Final, Native, Public, BlueprintCallable
      */
-    @Property.Function( "Function arr.chute.SpawnFreight" )
+    @Property.Function( "Function arr.Chute.SpawnFreight" )
     public SpawnFreight: () => Promise<void>;
     
 }

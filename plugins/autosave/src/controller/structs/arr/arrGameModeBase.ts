@@ -11,7 +11,7 @@ export class AarrGameModeBase {
      * @param MySaveSlotName String property
      * @flags Final, Native, Private, BlueprintCallable
      */
-    @Property.Function( "Function arr.arrGameModeBase.SaveGame", [ [] ] )
+    @Property.Function( "Function arr.ARRGameModeBase.SaveGame", [ [] ] )
     public SaveGame: ( MySaveSlotName: string ) => Promise<void>;
     
 }

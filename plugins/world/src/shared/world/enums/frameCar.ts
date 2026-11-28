@@ -56,6 +56,22 @@ export enum FrameCarType {
 	WATERCAR = 'WaterCar',
 	FERRIES_242_T = 'Ferries242T',
 	OAHU_WATER_CAR = 'OahuWaterCar',
+	CLASS125 = 'Class125',
+	CLASS125_TENDER = 'Class125_Tender',
+	UINTAH_062ST = 'Uintah_062ST',
+	DRGW_GONDOLA_33FT = 'drgw_gondola_33ft',
+	BELLSGAP = 'BellsGap',
+	BELLSGAP_TENDER = 'BellsGap_Tender',
+	CLASS47 = 'Class47',
+	CLASS47_TENDER = 'Class47_Tender',
+	FEMV480 = 'FEMV480',
+	FEMV480_TENDER = 'FEMV480_Tender',
+	RGS_ROTARY = 'RGS_Rotary',
+	RGS_ROTARY_TENDER = 'RGS_Rotary_Tender',
+	UINTAH_2662T = 'Uintah_2662T',
+	DRG_CLASS2_CABOOSE = 'DRG_Class2_Caboose',
+	DSPP_BAGGAGE = 'DSPP_baggage',
+	SIDEDUMPCAR = 'SideDumpCar',
 	
     UNKNOWN = 'unknown',
 }
@@ -64,7 +80,8 @@ export type EngineFrameCarType = FrameCarType.PORTER | FrameCarType.PORTER2 | Fr
         FrameCarType.EUREKA_TENDER | FrameCarType.CLIMAX | FrameCarType.HEISLER | FrameCarType.CLASS70 | FrameCarType.CLASS70_TENDER | FrameCarType.COOKE260 | FrameCarType.COOKE260_TENDER |
 		FrameCarType.MONTEZUMA | FrameCarType.MONTEZUMA_TENDER | FrameCarType.GLENBROOK | FrameCarType.GLENBROOK_TENDER | FrameCarType.SHAY |
 		FrameCarType.BALDWIN622D | FrameCarType.MOSCA | FrameCarType.COOKE280 | FrameCarType.TENMILE | FrameCarType.RUBYBASIN | 
-		FrameCarType.COOKE260COAL | FrameCarType.COOKE260COAL_TENDER | FrameCarType.TWEETSIE280 | FrameCarType.TWEETSIE280_TENDER | FrameCarType.LIMA280 | FrameCarType.LIMA280_TENDER | FrameCarType.FERRIES_242_T;
+		FrameCarType.COOKE260COAL | FrameCarType.COOKE260COAL_TENDER | FrameCarType.TWEETSIE280 | FrameCarType.TWEETSIE280_TENDER | FrameCarType.LIMA280 | FrameCarType.LIMA280_TENDER | FrameCarType.FERRIES_242_T | FrameCarType.CLASS125 | FrameCarType.UINTAH_062ST | FrameCarType.CLASS125_TENDER |
+		FrameCarType.BELLSGAP | FrameCarType.BELLSGAP_TENDER | FrameCarType.CLASS47 | FrameCarType.CLASS47_TENDER | FrameCarType.FEMV480 | FrameCarType.FEMV480_TENDER | FrameCarType.RGS_ROTARY | FrameCarType.RGS_ROTARY_TENDER | FrameCarType.UINTAH_2662T;
 
 
 export type FreightFrameCarType = FrameCarType.BOXCAR | FrameCarType.FLATCAR_CORDWOOD | FrameCarType.HOPPER | FrameCarType.FLATCAR_LOGS |
@@ -72,4 +89,4 @@ export type FreightFrameCarType = FrameCarType.BOXCAR | FrameCarType.FLATCAR_COR
 		FrameCarType.PLANTATIONCAR_FLATCAR | FrameCarType.PLANTATIONCAR_FLATCAR_LOGS | FrameCarType.PLANTATIONCAR_FLATCAR_STAKES | 
 		FrameCarType.PLANTATIONCAR_FLATCAR_STAKES_BULKHEAD | FrameCarType.PLANTATIONCAR_HOPPER_SMALL | FrameCarType.PLANTATIONCAR_HOPPER_MEDIUM | 
 		FrameCarType.PLANTATIONCAR_HOPPER_LARGE | FrameCarType.PLANTATIONCAR_TANKER | FrameCarType.PLANTATIONCAR_BOXCAR |
-		FrameCarType.VENTILATED_BOXCAR_CC | FrameCarType.WATERCAR | FrameCarType.OAHU_WATER_CAR;
+		FrameCarType.VENTILATED_BOXCAR_CC | FrameCarType.WATERCAR | FrameCarType.OAHU_WATER_CAR | FrameCarType.DRGW_GONDOLA_33FT | FrameCarType.SIDEDUMPCAR;

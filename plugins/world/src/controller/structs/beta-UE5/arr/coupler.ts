@@ -9,28 +9,5 @@ export class Acoupler extends AActor {
         struct.apply( this );
     }
 
-    /**
-     * A boolean property.
-     */
-    @Property.Bool( "bHasLink" )
-    public bHasLink: boolean;
-    
-    /**
-     * A boolean property.
-     */
-    @Property.Bool( "bHasPin" )
-    public bHasPin: boolean;
-    
-    /**
-     * A boolean property.
-     */
-    @Property.Bool( "bIsCoupled" )
-    public bIsCoupled: boolean;
-    
-    /**
-     * An object property containing information of a subobject.
-     */
-    @Property.Object( "OtherCoupler", () => Acoupler )
-    public OtherCoupler: Acoupler;
-    
+    // Game update: coupling state moved to the car (see Aframecar.CoupledCarFront / CoupledCarRear).
 }

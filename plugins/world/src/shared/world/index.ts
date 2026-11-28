@@ -17,6 +17,8 @@ export interface IWorld {
     industries: IIndustry[];
     splines: ISpline[];
     splineTracks: ISplineTrack[];
+    /** Internal name of the map that is played, e.g. LakeValley, PineValley, AuroraFalls, MesaPlains. */
+    mapName?: string;
 }
 
 export * from './enums';
